@@ -21,7 +21,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-8">
         <Link
           href="/"
-          className="font-editorial text-xl tracking-tight text-[var(--color-background)] transition-opacity duration-200 hover:opacity-85 sm:text-[1.375rem]"
+          className="font-editorial text-xl font-bold tracking-tight text-[var(--color-background)] transition-opacity duration-200 hover:opacity-85 sm:text-[1.375rem]"
           onClick={() => setMobileOpen(false)}
         >
           Prakash Subedi&apos;s Blog
@@ -38,9 +38,9 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-sm transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:bg-[var(--color-surface)] after:transition-transform after:duration-250 ${
+                className={`relative py-1 text-sm font-semibold transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:bg-[var(--color-surface)] after:transition-transform after:duration-250 ${
                   active
-                    ? "font-medium text-[var(--color-background)] after:scale-x-100"
+                    ? "font-bold text-[var(--color-background)] after:scale-x-100"
                     : "text-[var(--color-surface)]/80 hover:text-[var(--color-background)] after:scale-x-0 hover:after:scale-x-100"
                 }`}
               >
@@ -82,9 +82,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-sm px-3 py-2 text-sm transition-colors duration-200 ${
+                  className={`rounded-sm px-3 py-2 text-sm font-semibold transition-colors duration-200 ${
                     active
-                      ? "bg-[var(--color-accent)] font-medium text-[var(--color-background)]"
+                      ? "bg-[var(--color-accent)] font-bold text-[var(--color-background)]"
                       : "text-[var(--color-surface)]/85 hover:bg-[var(--color-accent)]/60 hover:text-[var(--color-background)]"
                   }`}
                 >
