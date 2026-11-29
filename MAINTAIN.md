@@ -96,10 +96,13 @@ These four files have fixed names. Open one, click the pencil icon on GitHub, ed
 | `language` | `ne` for Nepali, `en` for English |
 | `image` | Cover image path, for example `/images/blog-journey.jpg` |
 | `imageAlt` | Short description of the image for screen readers |
+| `socialImage` | Optional sharing image for Facebook/LinkedIn; use JPG or PNG at 1200 × 630 px. Leave empty to use `image` |
 | `draft` | `true` hides it; `false` publishes it |
 
 5. Write the article below the second `---`. You can use `##` for headings, `-` for lists, and `**bold**`.
 6. Commit the file.
+
+When someone shares the article link on Facebook or LinkedIn, the site shows the article title, your name, a short description, and the `socialImage`.
 
 ---
 
@@ -198,8 +201,11 @@ The website crops images to fit its boxes. To avoid your photo being cut, use th
 | Homepage smaller blog cards | 16:9 landscape | `1920 × 1080` px |
 | Portfolio cards and project pages | **16:10 landscape** | `1920 × 1200` px or `1600 × 1000` px |
 | Profile picture on Home/About | **4:5 portrait** | `800 × 1000` px |
+| Facebook/LinkedIn blog share image | **1.91:1 landscape** | `1200 × 630` px |
 
 **Best single choice for blog and portfolio:** design all landscape images at **16:10** and export them as JPG, PNG, or WebP. Keep the main subject away from the edges because cards zoom in slightly on hover.
+
+For Facebook and LinkedIn sharing, use a **JPG or PNG**, not SVG. Add it as `socialImage` in that blog post. If `socialImage` is empty, the normal `image` is used, but SVG images may not show correctly in social previews.
 
 How to add an image:
 
@@ -249,4 +255,5 @@ Ask the developer if any of these need changing:
 - [ ] Experience, education, and training entries describe real history, not sample wording.
 - [ ] Health update `url` links go to real sources, not `example.org`.
 - [ ] All blog and portfolio images use 16:10 landscape and have `imageAlt` text.
+- [ ] Important blog posts have a JPG/PNG `socialImage` at 1200 × 630 px for sharing.
 - [ ] Every published entry has `draft: false`; anything unfinished has `draft: true`.

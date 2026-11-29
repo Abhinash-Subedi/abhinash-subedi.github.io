@@ -208,7 +208,7 @@ git commit -m "Add daily blog"
 git push
 ```
 
-GitHub will build the site and publish it at **https://abhinash-subedi.github.io/personalwebsite/**. Pushes to `main` or `abinash/blog-site` trigger the publish.
+GitHub will build the site and publish it at **https://abhinash-subedi.github.io/**. Pushes to `main` or `abinash/blog-site` trigger the publish.
 
 ---
 
