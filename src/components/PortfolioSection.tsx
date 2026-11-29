@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { portfolioProjects } from "@/data/portfolio";
+import { getPortfolioProjects } from "@/data/portfolio-posts";
+import { getHomePortfolio } from "@/data/home-posts";
+import { sitePath } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 
 export function PortfolioSection() {
-  const featured = portfolioProjects[0];
-  const secondary = portfolioProjects.slice(1, 3);
+  const projects = getPortfolioProjects();
+  const section = getHomePortfolio();
+  const featured = projects[0];
+  const secondary = projects.slice(1, 3);
 
   return (
     <section
@@ -17,17 +21,16 @@ export function PortfolioSection() {
         <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-border)] pb-8 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">
-              03 · Portfolio
+              {section.sectionLabel}
             </p>
             <h2
               id="portfolio-heading"
               className="mt-3 font-editorial text-4xl leading-[1.15] text-[var(--color-primary)] sm:text-[2.625rem]"
             >
-              Selected Work
+              {section.heading}
             </h2>
             <p className="mt-3 text-base text-[var(--color-secondary)]">
-              Projects, experiences, and work that reflect my learning and
-              professional journey.
+              {section.intro}
             </p>
           </div>
 
@@ -35,7 +38,9 @@ export function PortfolioSection() {
             href="/portfolio"
             className="editorial-link group shrink-0 text-sm font-medium"
           >
-            <span>Explore All {portfolioProjects.length} Projects</span>
+              <span>
+                {section.linkLabel} {projects.length} {section.linkLabelSuffix}
+              </span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-1"
               aria-hidden="true"
@@ -52,7 +57,7 @@ export function PortfolioSection() {
             >
               <div className="h-full w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-background)]">
                 <img
-                  src={featured.image}
+                  src={sitePath(featured.image)}
                   alt={featured.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                 />
@@ -65,11 +70,6 @@ export function PortfolioSection() {
                   <span className="inline-block rounded-sm bg-[var(--color-primary)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-background)]">
                     {featured.category}
                   </span>
-                  {featured.isPlaceholder && (
-                    <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
-                      Template
-                    </span>
-                  )}
                 </div>
 
                 <h3 className="mt-5 font-editorial text-2xl leading-snug text-[var(--color-primary)] sm:text-[1.875rem]">
@@ -119,7 +119,7 @@ export function PortfolioSection() {
               >
                 <div className="h-full w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-background)]">
                   <img
-                    src={project.image}
+                    src={sitePath(project.image)}
                     alt={project.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                   />
@@ -131,11 +131,6 @@ export function PortfolioSection() {
                   <span className="inline-block rounded-sm bg-[var(--color-accent)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-background)]">
                     {project.category}
                   </span>
-                  {project.isPlaceholder && (
-                    <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
-                      Template
-                    </span>
-                  )}
                 </div>
 
                 <h3 className="mt-4 font-editorial text-2xl leading-snug text-[var(--color-primary)]">
