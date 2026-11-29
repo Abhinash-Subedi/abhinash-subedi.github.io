@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, Linkedin, Mail } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { siteConfig, sitePath } from "@/data/site";
+import { getHomeHero } from "@/data/home-posts";
 
 export function Hero() {
+  const hero = getHomeHero();
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -14,7 +17,7 @@ export function Hero() {
           <div className="hero-animate flex items-center gap-3">
             <span className="h-px w-8 bg-[var(--color-accent)]" aria-hidden="true" />
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--color-accent)]">
-              PUBLIC HEALTH · RESEARCH · WRITING
+              {hero.eyebrow}
             </p>
           </div>
 
@@ -22,18 +25,15 @@ export function Hero() {
             id="hero-heading"
             className="hero-animate hero-delay-1 mt-6 font-editorial text-[2.6rem] leading-[1.06] text-[var(--color-primary)] sm:text-6xl lg:text-[4.125rem]"
           >
-            Hello, I&apos;m Prakash Subedi.
+            {hero.heading}
           </h1>
 
-          <p className="hero-animate hero-delay-2 mt-7 max-w-2xl text-lg leading-[1.7] text-[var(--color-primary)]/90 sm:text-[1.1875rem]">
-            I&apos;m a public health professional, researcher, and lifelong
-            learner interested in health, research, communities, technology, and
-            meaningful change.
+          <p className="hero-animate hero-delay-2 mt-7 readable-text text-lg text-[var(--color-primary)]/90 sm:text-[1.1875rem]">
+            {hero.lead}
           </p>
 
-          <p className="hero-animate hero-delay-2 mt-4 max-w-xl text-base leading-relaxed text-[var(--color-secondary)]">
-            This is my personal space to share my work, ideas, experiences, and
-            things I continue to learn.
+          <p className="hero-animate hero-delay-2 mt-4 readable-text text-base text-[var(--color-secondary)]">
+            {hero.note}
           </p>
 
           <div className="hero-animate hero-delay-3 mt-9 flex flex-wrap items-center gap-4">
@@ -41,7 +41,7 @@ export function Hero() {
               href="/portfolio"
               className="group inline-flex items-center gap-2.5 rounded-sm bg-[var(--color-primary)] px-6 py-3.5 text-sm font-medium text-[var(--color-background)] transition-colors duration-250 hover:bg-[var(--color-accent)]"
             >
-              <span>Explore My Portfolio</span>
+              <span>{hero.primaryButton}</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -52,19 +52,19 @@ export function Hero() {
               href="/blog"
               className="inline-flex items-center gap-2 rounded-sm border border-[var(--color-accent)]/35 bg-transparent px-6 py-3.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-250 hover:border-[var(--color-accent)] hover:bg-[var(--color-surface)]"
             >
-              <span>Read My Articles</span>
+              <span>{hero.secondaryButton}</span>
             </Link>
           </div>
 
           <div className="hero-animate hero-delay-3 mt-10 flex items-center gap-6 border-t border-[var(--color-border)] pt-6">
             <span className="text-xs uppercase tracking-[0.16em] text-[var(--color-secondary)]">
-              Connect
+              {hero.connectLabel}
             </span>
             <a
               href={siteConfig.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn profile (placeholder link)"
+              aria-label="LinkedIn profile"
               className="inline-flex items-center gap-1.5 text-sm text-[var(--color-accent)] transition-colors duration-200 hover:text-[var(--color-primary)]"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +96,7 @@ export function Hero() {
             <figure className="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
               <div className="aspect-[4/5] w-full overflow-hidden">
                 <img
-                  src={siteConfig.portraitPath}
+                  src={sitePath(siteConfig.portraitPath)}
                   alt={siteConfig.portraitAlt}
                   className="h-full w-full object-cover"
                 />
@@ -105,8 +105,14 @@ export function Hero() {
                 <span className="font-medium text-[var(--color-primary)]">
                   {siteConfig.name}
                 </span>
-                <span className="uppercase tracking-[0.14em]">
-                  {siteConfig.location}
+                <span className="inline-flex items-center gap-1.5 uppercase tracking-[0.14em]">
+                  <span>{siteConfig.location}</span>
+                  <img
+                    src={sitePath("/images/nepal-flag.svg")}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-3.5 w-auto -translate-y-px shrink-0"
+                  />
                 </span>
               </figcaption>
             </figure>

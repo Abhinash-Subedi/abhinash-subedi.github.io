@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
-import { siteConfig } from "@/data/site";
-import { cvProfile, educationItems, trainingItems } from "@/data/cv";
-import { experienceHighlights } from "@/data/experience";
+import { siteConfig, sitePath } from "@/data/site";
+import {
+  getCvProfile,
+  getEducationItems,
+  getTrainingItems,
+} from "@/data/cv-posts";
+import { getExperienceItems } from "@/data/experience-posts";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -11,6 +15,11 @@ export const metadata: Metadata = {
 };
 
 export default function CvPage() {
+  const experienceItems = getExperienceItems();
+  const profile = getCvProfile();
+  const education = getEducationItems();
+  const training = getTrainingItems();
+
   return (
     <section className="bg-[var(--color-background)]">
       <div className="mx-auto max-w-4xl px-6 py-16 sm:px-8 sm:py-24">
@@ -28,7 +37,7 @@ export default function CvPage() {
           </div>
 
           <a
-            href={siteConfig.cvPdfPath}
+            href={sitePath(siteConfig.cvPdfPath)}
             download
             className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-[var(--color-primary)] px-5 py-3 text-sm font-medium text-[var(--color-background)] transition-colors duration-250 hover:bg-[var(--color-accent)]"
           >
@@ -36,23 +45,6 @@ export default function CvPage() {
             <span>Download PDF CV</span>
           </a>
         </div>
-
-        <p className="mt-6 border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--color-secondary)]">
-          Note: Education, experience, and training entries below use clearly
-          marked placeholders. Update{" "}
-          <code className="rounded-sm bg-[var(--color-surface)] px-1.5 py-0.5 text-[var(--color-primary)]">
-            src/data/cv.ts
-          </code>{" "}
-          and{" "}
-          <code className="rounded-sm bg-[var(--color-surface)] px-1.5 py-0.5 text-[var(--color-primary)]">
-            src/data/experience.ts
-          </code>{" "}
-          and replace{" "}
-          <code className="rounded-sm bg-[var(--color-surface)] px-1.5 py-0.5 text-[var(--color-primary)]">
-            public{siteConfig.cvPdfPath}
-          </code>{" "}
-          with your official PDF.
-        </p>
 
         <div className="mt-12 space-y-12">
           {/* Profile Summary */}
@@ -63,8 +55,8 @@ export default function CvPage() {
             >
               Profile
             </h2>
-            <p className="mt-3 text-[17px] leading-[1.78] text-[var(--color-secondary)]">
-              {cvProfile.summary}
+            <p className="mt-3 readable-text text-[17px] text-[var(--color-secondary)]">
+              {profile.summary}
             </p>
           </section>
 
@@ -80,7 +72,7 @@ export default function CvPage() {
               Experience
             </h2>
             <div className="mt-6 space-y-6">
-              {experienceHighlights.map((item) => (
+              {experienceItems.map((item) => (
                 <div
                   key={item.id}
                   className="border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-6"
@@ -117,7 +109,7 @@ export default function CvPage() {
               Education
             </h2>
             <div className="mt-6 space-y-5">
-              {educationItems.map((edu) => (
+              {education.map((edu) => (
                 <div
                   key={edu.id}
                   className="border border-[var(--color-border)] bg-[var(--color-background)] p-6"
@@ -153,7 +145,7 @@ export default function CvPage() {
               Focus Areas &amp; Skills
             </h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {cvProfile.coreCompetencies.map((skill) => (
+              {profile.coreCompetencies.map((skill) => (
                 <li
                   key={skill}
                   className="border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-4 py-3 text-sm text-[var(--color-primary)]"
@@ -176,7 +168,7 @@ export default function CvPage() {
               Training &amp; Workshops
             </h2>
             <div className="mt-5 divide-y divide-[var(--color-border)] border border-[var(--color-border)] bg-[var(--color-background)]">
-              {trainingItems.map((item) => (
+              {training.map((item) => (
                 <div
                   key={item.id}
                   className="flex flex-col justify-between gap-2 px-6 py-4 sm:flex-row sm:items-center"

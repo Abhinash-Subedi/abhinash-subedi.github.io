@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { siteConfig, sitePath } from "@/data/site";
 import { InterestsSection } from "@/components/InterestsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
                 A little about me.
               </h1>
 
-              <div className="mt-8 space-y-6 text-[17px] leading-[1.78] text-[var(--color-primary)]/90">
+              <div className="mt-8 space-y-6 readable-text text-[17px] text-[var(--color-primary)]/90">
                 <p>
                   I am Prakash Subedi, from Nepal, with a background in health
                   and public health. I created{" "}
@@ -80,7 +80,7 @@ export default function AboutPage() {
                 <div className="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
                   <div className="aspect-[4/5] w-full">
                     <img
-                      src={siteConfig.portraitPath}
+                      src={sitePath(siteConfig.portraitPath)}
                       alt={siteConfig.portraitAlt}
                       className="h-full w-full object-cover"
                     />
