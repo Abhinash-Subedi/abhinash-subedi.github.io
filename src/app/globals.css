@@ -14,8 +14,8 @@
 }
 
 @theme {
-  --font-serif: var(--font-dm-serif), Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-dm-serif), var(--font-devanagari-serif), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-inter), var(--font-devanagari-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-cool-white: #FEFEFE;
   --color-blue-gray: #E7E9F0;
@@ -114,6 +114,13 @@
 .reveal-block[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+.readable-text {
+  max-width: 68ch;
+  text-align: left;
+  line-height: 1.8;
+  text-wrap: pretty;
 }
 
 .editorial-link {

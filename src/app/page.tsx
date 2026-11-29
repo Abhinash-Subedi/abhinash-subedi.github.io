@@ -7,8 +7,11 @@ import { HealthUpdatesSection } from "@/components/HealthUpdatesSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { CvSection } from "@/components/CvSection";
 import { ContactSection } from "@/components/ContactSection";
+import { getHealthUpdates } from "@/data/health-update-posts";
 
 export default function HomePage() {
+  const updates = getHealthUpdates();
+
   return (
     <>
       <Hero />
@@ -16,7 +19,7 @@ export default function HomePage() {
       <InterestsSection />
       <PortfolioSection />
       <BlogSection showViewAll />
-      <HealthUpdatesSection showViewAll maxItems={4} />
+      <HealthUpdatesSection updates={updates} showViewAll maxItems={4} />
       <ExperienceSection />
       <CvSection />
       <ContactSection />

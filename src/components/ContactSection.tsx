@@ -16,6 +16,7 @@ export function ContactSection() {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSubmitted(true);
+    window.location.href = mailtoHref;
   };
 
   const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
@@ -43,7 +44,7 @@ export function ContactSection() {
             >
               Let&apos;s connect.
             </h2>
-            <p className="mt-4 text-base leading-[1.75] text-[var(--color-secondary)]">
+            <p className="mt-4 readable-text text-base text-[var(--color-secondary)]">
               I&apos;m always interested in connecting with people working in
               public health, research, health advocacy, technology, and
               meaningful community initiatives.
@@ -59,7 +60,7 @@ export function ContactSection() {
                 </span>
                 <span>
                   <span className="block text-xs text-[var(--color-secondary)]">
-                    Email (placeholder)
+                    Email
                   </span>
                   <span className="font-medium">{siteConfig.email}</span>
                 </span>
@@ -76,7 +77,7 @@ export function ContactSection() {
                 </span>
                 <span>
                   <span className="block text-xs text-[var(--color-secondary)]">
-                    LinkedIn (placeholder)
+                    LinkedIn
                   </span>
                   <span className="font-medium">Connect on LinkedIn</span>
                 </span>
@@ -105,12 +106,11 @@ export function ContactSection() {
                     <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-editorial text-2xl text-[var(--color-primary)]">
-                    Thank you for reaching out, {name}.
+                    Your message is ready, {name}.
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary)]">
-                    This static template has prepared your message. To deliver
-                    messages directly, connect this form to a form backend (such
-                    as Formspree or Resend), or open your email client below.
+                    Your email app should open with the message ready to send.
+                    Please press Send there to deliver it.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
@@ -118,7 +118,7 @@ export function ContactSection() {
                       className="inline-flex items-center gap-2 rounded-sm bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[var(--color-background)] transition-colors duration-200 hover:bg-[var(--color-accent)]"
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
-                      <span>Open in Email App</span>
+                      <span>Open Email App Again</span>
                     </a>
                     <button
                       type="button"

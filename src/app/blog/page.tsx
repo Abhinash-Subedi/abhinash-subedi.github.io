@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { blogPosts } from "@/data/blog";
+import { getBlogPosts } from "@/data/blog";
+import { sitePath } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const posts = getBlogPosts();
+
   return (
     <section className="bg-[var(--color-surface)]">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
@@ -20,19 +23,14 @@ export default function BlogPage() {
           <h1 className="mt-3 font-editorial text-4xl text-[var(--color-primary)] sm:text-5xl">
             Latest Writings
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary)] sm:text-lg">
-            Thoughts, experiences, lessons, and ideas from my journey. Sample
-            entries below are clearly marked placeholder templates ready for
-            your original articles in{" "}
-            <code className="rounded-sm bg-[var(--color-background)] px-1.5 py-0.5 text-sm text-[var(--color-primary)]">
-              src/data/blog.ts
-            </code>
-            .
+          <p className="mt-4 readable-text text-base text-[var(--color-secondary)] sm:text-lg">
+            Short daily notes and longer reflections from the journey of
+            learning, written in Nepali and English.
           </p>
         </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {blogPosts.map((post) => (
+          {posts.map((post) => (
             <article
               key={post.slug}
               className="group flex flex-col border border-[var(--color-border)] bg-[var(--color-background)] transition-colors duration-300 hover:border-[var(--color-accent)]/50"
@@ -42,7 +40,7 @@ export default function BlogPage() {
                 className="block aspect-[16/10] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary)]/5"
               >
                 <img
-                  src={post.image}
+                  src={sitePath(post.image)}
                   alt={post.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                 />
@@ -53,11 +51,9 @@ export default function BlogPage() {
                   <span className="inline-block rounded-sm bg-[var(--color-surface)] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-accent)]">
                     {post.category}
                   </span>
-                  {post.isPlaceholder && (
-                    <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
-                      Placeholder
-                    </span>
-                  )}
+                  <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
+                    {post.language === "ne" ? "नेपाली" : "English"}
+                  </span>
                 </div>
 
                 <h2 className="mt-4 font-editorial text-2xl leading-[1.28] text-[var(--color-primary)]">
@@ -69,7 +65,7 @@ export default function BlogPage() {
                   </Link>
                 </h2>
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--color-secondary)]">
+                <p className="mt-3 flex-1 text-left text-sm leading-relaxed text-[var(--color-secondary)]">
                   {post.excerpt}
                 </p>
 

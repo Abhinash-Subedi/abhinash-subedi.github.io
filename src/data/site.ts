@@ -3,25 +3,31 @@ export interface NavItem {
   href: string;
 }
 
-export interface InterestArea {
-  id: string;
-  title: string;
-  description: string;
-  iconName: "heart-pulse" | "bar-chart-3" | "megaphone" | "laptop";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://abhinash-subedi.github.io/personalwebsite";
+
+export const basePath =
+  process.env.NODE_ENV === "production"
+    ? new URL(siteUrl).pathname.replace(/\/$/, "")
+    : "";
+
+export function sitePath(path: string) {
+  return `${basePath}${path}`;
 }
 
 export const siteConfig = {
   name: "Prakash Subedi",
   tagline: "Public Health | Research | Ideas",
   introStatement:
-    "Exploring public health, research, communities, technology, and ideas that matter.",
-  domain: "prakashsubediblog.com",
-  url: "https://prakashsubediblog.com",
+    "My journey from healthcare to public health.",
+  domain: new URL(siteUrl).host,
+  url: siteUrl,
   /**
    * Update these contact & social placeholders with your actual details.
    */
-  email: "contact@prakashsubediblog.com",
-  linkedinUrl: "https://www.linkedin.com/in/prakash-subedi-placeholder",
+  email: "abhinashsubedi@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/prakash-subedi-323528302",
   twitterUrl: "",
   location: "Nepal",
   /**
@@ -29,8 +35,8 @@ export const siteConfig = {
    * (or update this path to match your filename).
    */
   cvPdfPath: "/cv/Prakash-Subedi-CV.pdf",
-  portraitPath: "/images/portrait-placeholder.svg",
-  portraitAlt: "Portrait placeholder for Prakash Subedi",
+  portraitPath: "/images/profile_image.jpg",
+  portraitAlt: "Portrait of Prakash Subedi",
   footerNote: "Designed as a space for learning, sharing, and connecting.",
 };
 
@@ -44,33 +50,3 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const interestAreas: InterestArea[] = [
-  {
-    id: "public-health",
-    title: "Public Health",
-    description:
-      "Health promotion, community health, health systems, policies, and population health.",
-    iconName: "heart-pulse",
-  },
-  {
-    id: "research-data",
-    title: "Research & Data",
-    description:
-      "Research methods, epidemiology, data management, analysis, and evidence-based practice.",
-    iconName: "bar-chart-3",
-  },
-  {
-    id: "srhr-advocacy",
-    title: "SRHR & Advocacy",
-    description:
-      "Sexual and reproductive health and rights, youth engagement, health education, and advocacy.",
-    iconName: "megaphone",
-  },
-  {
-    id: "writing-technology",
-    title: "Writing & Technology",
-    description:
-      "Writing, digital health, technology, learning, and exploring new ideas.",
-    iconName: "laptop",
-  },
-];

@@ -1,5 +1,7 @@
 import { BarChart3, HeartPulse, Laptop, Megaphone } from "lucide-react";
-import { interestAreas, type InterestArea } from "@/data/site";
+import { getInterests } from "@/data/interest-posts";
+import type { InterestArea } from "@/data/interests";
+import { getHomeInterests } from "@/data/home-posts";
 import { Reveal } from "@/components/Reveal";
 
 const iconMap: Record<InterestArea["iconName"], typeof HeartPulse> = {
@@ -10,6 +12,9 @@ const iconMap: Record<InterestArea["iconName"], typeof HeartPulse> = {
 };
 
 export function InterestsSection() {
+  const interests = getInterests();
+  const section = getHomeInterests();
+
   return (
     <section
       id="interests"
@@ -20,22 +25,19 @@ export function InterestsSection() {
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border-strong)] pb-8 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">
-              02 · Focus &amp; Curiosity
+              {section.sectionLabel}
             </p>
             <h2
               id="interests-heading"
               className="mt-3 font-editorial text-4xl leading-[1.15] text-[var(--color-primary)] sm:text-[2.625rem]"
             >
-              Areas of Interest
+              {section.heading}
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--color-secondary)]">
-            Four interconnected domains shaping my learning, inquiry, and writing.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {interestAreas.map((area, index) => {
+          {interests.map((area, index) => {
             const Icon = iconMap[area.iconName];
             const isHighlighted = index % 2 === 0;
             return (
@@ -65,7 +67,7 @@ export function InterestsSection() {
                 <h3 className="mt-6 font-editorial text-[1.375rem] text-[var(--color-primary)]">
                   {area.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-secondary)]">
+                <p className="mt-2.5 text-left text-sm leading-relaxed text-[var(--color-secondary)]">
                   {area.description}
                 </p>
               </article>

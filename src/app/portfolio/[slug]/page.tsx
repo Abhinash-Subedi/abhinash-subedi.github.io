@@ -2,21 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { portfolioProjects } from "@/data/portfolio";
+import {
+  getPortfolioProject,
+  getPortfolioProjects,
+} from "@/data/portfolio-posts";
+import { sitePath } from "@/data/site";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
-  return portfolioProjects.map((project) => ({ slug: project.slug }));
+  return getPortfolioProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = portfolioProjects.find((p) => p.slug === slug);
+  const project = getPortfolioProject(slug);
   if (!project) return { title: "Project Not Found" };
   return {
     title: project.title,
@@ -26,7 +32,7 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = portfolioProjects.find((p) => p.slug === slug);
+  const project = getPortfolioProject(slug);
   if (!project) notFound();
 
   return (
@@ -47,25 +53,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <span className="text-xs text-[var(--color-secondary)]">
             · {project.timeframe}
           </span>
-          {project.isPlaceholder && (
-            <span className="rounded-sm bg-[var(--color-surface)] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--color-accent)]">
-              Placeholder Template
-            </span>
-          )}
         </div>
 
         <h1 className="mt-4 font-editorial text-4xl leading-tight text-[var(--color-primary)] sm:text-5xl">
           {project.title}
         </h1>
 
-        <p className="mt-5 text-lg leading-relaxed text-[var(--color-secondary)]">
+        <p className="mt-5 readable-text text-lg text-[var(--color-secondary)]">
           {project.description}
         </p>
 
         <div className="mt-10 overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
           <div className="aspect-[16/10] w-full">
             <img
-              src={project.image}
+              src={sitePath(project.image)}
               alt={project.imageAlt}
               className="h-full w-full object-cover"
             />
@@ -77,7 +78,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <h2 className="font-editorial text-2xl text-[var(--color-primary)]">
               Project Overview
             </h2>
-            <p className="mt-3 text-[17px] leading-[1.78] text-[var(--color-secondary)]">
+            <p className="mt-3 readable-text text-[17px] text-[var(--color-secondary)]">
               {project.overview}
             </p>
           </div>
