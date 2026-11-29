@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#E7E9F0"/>
+  <rect x="24" y="24" width="752" height="452" fill="#FEFEFE" stroke="#051747" stroke-opacity="0.12" stroke-width="1.5"/>
+  
+      <circle cx="618" cy="178" r="88" stroke="#051747" stroke-opacity="0.2" stroke-width="1.5"/>
+      <circle cx="654" cy="162" r="56" stroke="#081F62" stroke-opacity="0.34" stroke-width="1.5" fill="#FEFEFE" fill-opacity="0.65"/>
+      <circle cx="588" cy="204" r="30" fill="#051747" fill-opacity="0.1"/>
+    
+  <text x="64" y="340" fill="#081F62" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">ESSAY PLACEHOLDER</text>
+  <text x="64" y="388" fill="#051747" font-family="Georgia, serif" font-size="34">Community Health</text>
+  <text x="64" y="424" fill="#535F80" font-family="Arial, sans-serif" font-size="15">Placeholder — Replace in /public/images/blog-community.svg</text>
+</svg>

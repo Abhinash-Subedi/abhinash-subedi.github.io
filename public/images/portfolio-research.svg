@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#E7E9F0"/>
+  <rect x="24" y="24" width="752" height="452" fill="#FEFEFE" stroke="#051747" stroke-opacity="0.12" stroke-width="1.5"/>
+  
+      <rect x="520" y="72" width="208" height="208" stroke="#051747" stroke-opacity="0.18" stroke-width="1.5"/>
+      <line x1="520" y1="141" x2="728" y2="141" stroke="#535F80" stroke-opacity="0.22" stroke-width="1.25"/>
+      <line x1="520" y1="210" x2="728" y2="210" stroke="#535F80" stroke-opacity="0.22" stroke-width="1.25"/>
+      <line x1="589" y1="72" x2="589" y2="280" stroke="#535F80" stroke-opacity="0.22" stroke-width="1.25"/>
+      <line x1="658" y1="72" x2="658" y2="280" stroke="#535F80" stroke-opacity="0.22" stroke-width="1.25"/>
+      <circle cx="658" cy="141" r="9" fill="#081F62" fill-opacity="0.72"/>
+    
+  <text x="64" y="340" fill="#081F62" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">SELECTED WORK · 01</text>
+  <text x="64" y="388" fill="#051747" font-family="Georgia, serif" font-size="34">Public Health Research</text>
+  <text x="64" y="424" fill="#535F80" font-family="Arial, sans-serif" font-size="15">Placeholder — Replace in /public/images/portfolio-research.svg</text>
+</svg>

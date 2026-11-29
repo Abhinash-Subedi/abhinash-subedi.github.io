@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#E7E9F0"/>
+  <rect x="24" y="24" width="752" height="452" fill="#FEFEFE" stroke="#051747" stroke-opacity="0.12" stroke-width="1.5"/>
+  
+      <rect x="512" y="94" width="196" height="128" fill="#FEFEFE" stroke="#051747" stroke-opacity="0.22" stroke-width="1.5"/>
+      <rect x="546" y="132" width="196" height="128" fill="#E7E9F0" stroke="#081F62" stroke-opacity="0.32" stroke-width="1.5"/>
+      <line x1="576" y1="178" x2="692" y2="178" stroke="#051747" stroke-opacity="0.4" stroke-width="1.75"/>
+      <line x1="576" y1="204" x2="654" y2="204" stroke="#535F80" stroke-opacity="0.45" stroke-width="1.5"/>
+    
+  <text x="64" y="340" fill="#081F62" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">SELECTED WORK · 02</text>
+  <text x="64" y="388" fill="#051747" font-family="Georgia, serif" font-size="34">Program &amp; Field Experience</text>
+  <text x="64" y="424" fill="#535F80" font-family="Arial, sans-serif" font-size="15">Placeholder — Replace in /public/images/portfolio-program.svg</text>
+</svg>

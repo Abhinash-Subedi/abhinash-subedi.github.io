@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#E7E9F0"/>
+  <rect x="24" y="24" width="752" height="452" fill="#FEFEFE" stroke="#051747" stroke-opacity="0.12" stroke-width="1.5"/>
+  
+      <path d="M468 224C518 140 578 140 624 190C670 240 714 150 752 112" stroke="#081F62" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      <path d="M468 264C528 190 588 196 634 234C680 272 718 206 752 166" stroke="#535F80" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <circle cx="624" cy="190" r="7" fill="#051747" fill-opacity="0.78"/>
+    
+  <text x="64" y="340" fill="#081F62" font-family="Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">ESSAY PLACEHOLDER</text>
+  <text x="64" y="388" fill="#051747" font-family="Georgia, serif" font-size="34">Public Health Journey</text>
+  <text x="64" y="424" fill="#535F80" font-family="Arial, sans-serif" font-size="15">Placeholder — Replace in /public/images/blog-journey.svg</text>
+</svg>
