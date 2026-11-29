@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HealthUpdatesSection } from "@/components/HealthUpdatesSection";
+import { getHealthUpdates } from "@/data/health-update-posts";
 
 export const metadata: Metadata = {
   title: "Health Updates",
@@ -8,9 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function HealthUpdatesPage() {
+  const updates = getHealthUpdates();
+
   return (
     <div className="bg-[var(--color-background)]">
-      <HealthUpdatesSection showViewAll={false} />
+      <HealthUpdatesSection updates={updates} showViewAll={false} />
     </div>
   );
 }
