@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getBlogPost, getBlogPosts } from "@/data/blog";
@@ -24,11 +24,42 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return { title: "Article Not Found" };
 
+  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const pageUrl = `${siteUrl}/blog/${slug}`;
+  const shareImage = post.socialImage || post.image;
+  const imageUrl = /^https?:\/\//.test(shareImage)
+    ? shareImage
+    : `${siteUrl}/${shareImage.replace(/^\//, "")}`;
+
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: siteConfig.name }],
     alternates: {
-      canonical: `${siteConfig.url}/blog/${slug}`,
+      canonical: pageUrl,
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      url: pageUrl,
+      siteName: siteConfig.name,
+      locale: post.language === "ne" ? "ne_NP" : "en_US",
+      publishedTime: post.date,
+      authors: [siteConfig.name],
+      section: post.category,
+      images: [
+        {
+          url: imageUrl,
+          alt: post.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [imageUrl],
     },
   };
 }
@@ -37,6 +68,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
+
+  const relatedPosts = getBlogPosts()
+    .filter((item) => item.slug !== slug)
+    .slice(0, 3);
 
   return (
     <article className="bg-[var(--color-background)]" lang={post.language}>
@@ -168,6 +203,96 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
         </footer>
       </div>
+
+      {relatedPosts.length > 0 && (
+        <section
+          aria-labelledby="related-posts-heading"
+          className="border-t border-[var(--color-border)] bg-[var(--color-surface)]"
+        >
+          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border-strong)] pb-8 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                  Keep Reading
+                </p>
+                <h2
+                  id="related-posts-heading"
+                  className="mt-3 font-editorial text-3xl leading-[1.15] text-[var(--color-primary)] sm:text-[2.25rem]"
+                >
+                  More from the blog
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="editorial-link group shrink-0 text-sm font-medium"
+              >
+                <span>View All Articles</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedPosts.map((related) => (
+                <article
+                  key={related.slug}
+                  className="group flex flex-col overflow-hidden border border-[var(--color-border)] bg-[var(--color-background)] transition-colors duration-300 hover:border-[var(--color-accent)]/50"
+                >
+                  <Link
+                    href={`/blog/${related.slug}`}
+                    className="block aspect-[16/10] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary)]/5"
+                  >
+                    <img
+                      src={sitePath(related.image)}
+                      alt={related.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
+                    />
+                  </Link>
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em]">
+                      <span className="font-medium text-[var(--color-accent)]">
+                        {related.category}
+                      </span>
+                      <span className="text-[var(--color-secondary)]">
+                        {related.publishedAt}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-editorial text-xl leading-snug text-[var(--color-primary)]">
+                      <Link
+                        href={`/blog/${related.slug}`}
+                        className="transition-colors duration-200 hover:text-[var(--color-accent)]"
+                      >
+                        {related.title}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-secondary)]">
+                      {related.excerpt}
+                    </p>
+
+                    <div className="mt-5 border-t border-[var(--color-border)] pt-4">
+                      <Link
+                        href={`/blog/${related.slug}`}
+                        className="editorial-link group/link text-sm font-medium"
+                      >
+                        <span>Read Article</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-250 group-hover/link:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </article>
   );
 }

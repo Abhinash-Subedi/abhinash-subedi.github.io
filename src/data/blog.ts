@@ -12,6 +12,7 @@ export interface BlogPost {
   readingTime: string;
   image: string;
   imageAlt: string;
+  socialImage: string;
   language: string;
   content: string;
 }
@@ -24,6 +25,7 @@ interface BlogFrontmatter {
   readingTime?: string;
   image?: string;
   imageAlt?: string;
+  socialImage?: string;
   language?: string;
   draft?: boolean;
 }
@@ -94,6 +96,10 @@ function readPost(fileName: string): { post: BlogPost; draft: boolean } {
       readingTime: asString(frontmatter.readingTime, readingTimeFrom(body)),
       image: asString(frontmatter.image, "/images/blog-journey.svg"),
       imageAlt: asString(frontmatter.imageAlt, `Cover image for ${title}`),
+      socialImage: asString(
+        frontmatter.socialImage,
+        asString(frontmatter.image, "/images/blog-journey.svg"),
+      ),
       language: asString(frontmatter.language, "ne"),
       content: body,
     },
