@@ -3,7 +3,7 @@ title: "नेपालमा स्वास्थ्य बीमाको स
 date: "2026-04-05"
 category: "Community Health"
 language: "ne"
-image: "/images/scene1.jpg"
+image: "/images/healthinsurance.jpg"
 ---
 
 ## नेपालमा स्वास्थ्य बीमाको संकट: राष्ट्रिय स्वास्थ्य बीमा कार्यक्रम धरासायी हुने अवस्थामा 
