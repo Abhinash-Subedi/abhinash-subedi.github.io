@@ -1,7 +1,7 @@
 ---
 sectionLabel: "03 · Portfolio"
-heading: "Selected Work"
-intro: "Projects, experiences, and work that reflect my learning and professional journey."
+heading: "Experience & Selected Work"
+intro: "A glimpse into my work in healthcare, public health, leadership, research, and community engagement."
 linkLabel: "Explore All"
 linkLabelSuffix: "Projects"
 ---
