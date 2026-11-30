@@ -3,6 +3,7 @@ title: "डिजिटल स्वास्थ्य साक्षरता 
 date: "2026-11-27"
 category: "Digital Health"
 language: "ne"
+draft: true
 image: "/images/blog-digital.svg"
 ---
 
