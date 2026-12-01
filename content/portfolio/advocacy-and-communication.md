@@ -1,16 +1,19 @@
 ---
-title: "Health Communication & Advocacy"
-category: "Advocacy & Communication"
-description: "Health awareness initiatives, advocacy activities, educational content, campaign materials, video content, and communication around public health and social issues."
-image: "/images/portfolio-advocacy.svg"
-imageAlt: "Illustration for health communication and advocacy"
+title: "SRHR & Programme Engagement"
+category: "Programme Experience"
+description: "Engagement in sexual and reproductive health and rights (SRHR) programmes, adolescent health initiatives, advocacy, training, and community-based activities."
+image: "/images/SRHR.jpg"
+imageAlt: "Illustration for programmes and community initiatives"
 timeframe: "Ongoing"
-order: 5
-overview: "This section brings together health awareness initiatives, advocacy activities, educational content, campaign materials, and video content focused on public health and social issues."
+order: 3
+overview: "My engagement with SRHR programmes at Visible Impact Nepal has provided exposure to programme coordination, youth engagement, advocacy, training activities, and initiatives promoting sexual and reproductive health and rights."
 keyElements:
-  - "Health awareness and advocacy activities"
-  - "Educational and campaign materials"
-  - "Video content and health communication"
+  - "Public health programmes and community initiatives"
+  - "Sexual and Reproductive Health and Rights (SRHR)"
+  - "Adolescent and youth engagement"
+  - "Programme coordination and logistics"
+  - "Training and workshop support"
+  - "Advocacy and communication"
 sample: false
 draft: false
 ---
