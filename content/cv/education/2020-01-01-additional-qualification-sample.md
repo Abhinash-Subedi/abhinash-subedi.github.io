@@ -1,8 +1,9 @@
 ---
-degree: "Health Assistant Training"
-institution: "Healthcare Training Programme"
+degree: "School Leaving Certificate (SLC)"
+institution: "Shree Himalaya Higher Secondary School"
 duration: "Completed"
 date: "2020-01-01"
-details: "Community-level health service delivery and primary healthcare."
+details: ""
 draft: false
 ---
+
