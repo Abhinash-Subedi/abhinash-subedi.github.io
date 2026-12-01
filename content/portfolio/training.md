@@ -12,7 +12,9 @@ keyElements:
   - "Infection Prevention and Control (IPC) Training"
   - "National Immunization Programme (NIP)"
   - "Public Assets Management System (PAMS) v2 Training"
-  - "Health Management Information System (HMIS)" 
+  - "Health Management Information System (HMIS)"
+  - "District Health Information System (DHIS-2)"
+  - e-Logistics Management Information System (e-LMIS)
 
 sample: false
 draft: false
