@@ -91,7 +91,7 @@ export function PortfolioSection() {
                   href={`/portfolio/${featured.slug}`}
                   className="editorial-link group/link text-sm font-medium"
                 >
-                  <span>View Project</span>
+                  <span>See More</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform duration-250 group-hover/link:translate-x-1"
                     aria-hidden="true"
@@ -151,7 +151,7 @@ export function PortfolioSection() {
                     href={`/portfolio/${project.slug}`}
                     className="editorial-link group/link text-sm font-medium"
                   >
-                    <span>View Project</span>
+                    <span>See More</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-250 group-hover/link:translate-x-1"
                       aria-hidden="true"
