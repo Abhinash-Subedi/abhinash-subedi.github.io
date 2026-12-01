@@ -1,5 +1,5 @@
 ---
-summary: "Public health professional, researcher, and lifelong learner from Nepal with a background in health and public health. Focused on public health practice, research, health systems, health promotion, digital health, sexual and reproductive health and rights (SRHR), and community engagement."
+summary: "Bachelor of Public Health student and Health Assistant with experience in frontline healthcare, rural health service delivery, public health programmes, student leadership, and programme engagement. Interested in public health research, health systems, digital health, health promotion, and community health."
 skills:
   - "Public Health Practice & Health Promotion"
   - "Community Engagement & Participatory Outreach"
