@@ -1,10 +1,10 @@
 ---
-role: "Public Health Intern"
-organization: "District Health Office"
-duration: "Jun 2025 – Aug 2025"
+role: "Bachelor in Public Health (BPH)"
+organization: "Central Department of Public Health, Institute of Medicine, Tribhuvan University"
+duration: "Currently pursuing"
 date: "2025-06-01"
 location: "Kathmandu, Nepal"
-description: "Supported vaccination outreach, routine clinic data entry, and preparation of health-education materials."
+description: "Developing knowledge and competencies in public health, epidemiology, research, health systems, and population health."
 sample: false
 draft: false
 ---
