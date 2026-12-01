@@ -6,5 +6,5 @@ source: "Global Health Brief"
 url: "https://example.org/global-health-source-placeholder"
 summary: "Developments in international disease prevention, preparedness, and population health equity."
 sample: true
-draft: false
+draft: true
 ---
