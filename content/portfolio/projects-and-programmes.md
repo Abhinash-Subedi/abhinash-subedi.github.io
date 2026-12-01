@@ -1,16 +1,22 @@
 ---
-title: "Programmes & Community Initiatives"
-category: "Projects & Programmes"
-description: "Involvement in public health programmes, community initiatives, adolescent health activities, SRHR programmes, event coordination, and field-based activities."
-image: "/images/portfolio-community.svg"
-imageAlt: "Illustration for programmes and community initiatives"
-timeframe: "Ongoing"
+title: "Leadership & Engagement"
+category: "Leadership Experience"
+description: "Leadership experience in student engagement, public health initiatives, coordination, teamwork and organizational activities."
+image: "/images/NPHSS.jpg"
+imageAlt: "Illustration for health communication and advocacy"
+timeframe: "2025-2026, 36th Executive Body"
 order: 2
-overview: "This section covers public health programmes and community initiatives I have been involved in, including adolescent health activities, SRHR programmes, event coordination, and field-based work."
+overview: "As President of the Nepal Public Health Students' Society (NPHSS), Central Department of Public Health, Institute Of Medicine. I have been involved in student leadership, organizational activities, coordination and initiatives related to public health and student engagement."
 keyElements:
-  - "Public health programmes and community initiatives"
-  - "Adolescent health and SRHR activities"
-  - "Event coordination and field-based work"
+  - "Student leadership and representation"
+  - "Health awareness and advocacy activities"
+  - "Organizational coordination and management"
+  - "Public health initiatives and programmes"
+  - "Student engagement and participation"
+  - "Teamwork and collaboration"
+  - "Coordination with students and stakeholders"
+  - "Planning and organizing activities and events"
+  - "Promoting professional development and learning"
 sample: false
 draft: false
 ---
