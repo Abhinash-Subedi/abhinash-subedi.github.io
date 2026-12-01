@@ -2,7 +2,7 @@
 title: "SRHR & Programme Engagement"
 category: "Programme Experience"
 description: "Engagement in sexual and reproductive health and rights (SRHR) programmes, adolescent health initiatives, advocacy, training, and community-based activities."
-image: "/images/SRHR.jpg"
+image: "/images/SRHR.JPG"
 imageAlt: "Illustration for programmes and community initiatives"
 timeframe: "Ongoing"
 order: 3
