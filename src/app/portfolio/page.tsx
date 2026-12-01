@@ -80,7 +80,7 @@ export default function PortfolioPage() {
                     href={`/portfolio/${project.slug}`}
                     className="editorial-link group/link text-sm font-medium"
                   >
-                    <span>View Project</span>
+                    <span>View</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-250 group-hover/link:translate-x-1"
                       aria-hidden="true"
