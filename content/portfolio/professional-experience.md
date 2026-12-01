@@ -4,7 +4,7 @@ title: "Healthcare & Public Health Practice"
 category: "Professional Experience"
 description: "
 - Dodhpokhari Rural Municipality, Lamjung - Jaljala Rural Municipality, Parbat"
-image: "/images/portfolio-program.svg"
+image: "/images/jaljala.jpg"
 imageAlt: "Illustration for healthcare and public health practice"
 timeframe: "2020–2023"
 order: 1
