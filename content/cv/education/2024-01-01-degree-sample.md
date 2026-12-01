@@ -1,8 +1,8 @@
 ---
-degree: "Bachelor's Degree in Public Health"
-institution: "Institute of Medicine, Tribhuvan University"
-duration: "In progress"
+degree: "PCL in General Medicine"
+institution: "Pokhara Technical Health Multipurpose Institute, Kaski, Nepal"
+duration: "2019"
 date: "2024-01-01"
-details: "Public Health studies with a focus on health systems, research, and health promotion."
+details: ""
 draft: false
 ---
