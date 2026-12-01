@@ -78,8 +78,7 @@ export function HealthUpdatesSection({
         {/* Attribution & filter bar */}
         <div className="mt-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <p className="max-w-xl text-xs leading-relaxed text-[var(--color-secondary)]">
-            Curated summaries link directly to original publishers and remain
-            separate from personal essays.
+            
           </p>
 
           <div
