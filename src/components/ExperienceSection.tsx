@@ -23,8 +23,7 @@ export function ExperienceSection() {
               Path &amp; Practice
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--color-secondary)]">
-              A concise timeline of roles, internships, research engagements,
-              and community initiatives.
+              A timeline of my journey through healthcare practice, public health education and professional engagement.
             </p>
           </div>
 
