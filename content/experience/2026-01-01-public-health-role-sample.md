@@ -1,10 +1,10 @@
 ---
-role: "Public Health Practice"
-organization: "Health Service Delivery"
-duration: "Ongoing"
+role: "Public Health Intern"
+organization: "Visible Impact"
+duration: "September 2026 – Present"
 date: "2026-01-01"
-location: "Nepal"
-description: "Worked across community-level health services, health education, primary healthcare, and local health system activities."
+location: "Kathmandu, Nepal"
+description: "Engaging in SRHR programmes, programme coordination, advocacy, documentation, communication, and public health initiatives."
 sample: false
 draft: false
 ---
