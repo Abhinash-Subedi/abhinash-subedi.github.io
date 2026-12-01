@@ -6,5 +6,5 @@ source: "Nepal Health Update"
 url: "https://example.org/nepal-health-source-placeholder"
 summary: "Local health system strengthening, municipal health initiatives, and public health priorities in Nepal."
 sample: true
-draft: false
+draft: true
 ---
