@@ -6,5 +6,5 @@ source: "SRHR Programme Brief"
 url: "https://example.org/srhr-source-placeholder"
 summary: "Updates on sexual and reproductive health education, youth engagement, and rights-based care."
 sample: true
-draft: false
+draft: true
 ---
