@@ -1,16 +1,20 @@
 ---
-title: "Professional Development"
-category: "Training & Learning"
-description: "Training, workshops, bootcamps, orientations, and learning experiences that have contributed to my knowledge, skills, and professional development."
-image: "/images/portfolio-training.svg"
+title: "Training & Professional Development"
+category: "Professional Development"
+description: "Professional trainings in nutrition, infection prevention and control, immunization, health information systems, and health service management."
+image: "/images/training.png"
 imageAlt: "Illustration for training and learning"
-timeframe: "Ongoing"
+timeframe: "Till Now"
 order: 4
-overview: "This section highlights workshops, bootcamps, orientations, and other learning experiences that have strengthened my knowledge, skills, and professional development."
+overview: "Participated in various professional trainings, workshops, and capacity-building activities related to healthcare and public health, strengthening knowledge and skills in clinical practice, public health programmes, health information management, and service delivery"
 keyElements:
-  - "Training, workshops and bootcamps"
-  - "Orientations and professional learning"
-  - "Knowledge, skills and professional development"
+
+  - "Comprehensive Nutrition-Specific Interventions (CNSI)Training of Trainers (ToT)"
+  - "Infection Prevention and Control (IPC) Training"
+  - "National Immunization Programme (NIP)"
+  - "Public Assets Management System (PAMS) v2 Training"
+  - "Health Management Information System (HMIS)" 
+
 sample: false
-draft: true
+draft: false
 ---
