@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="mt-12 space-y-8 border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-6 sm:p-10">
           <div>
             <h2 className="font-editorial text-2xl text-[var(--color-primary)]">
-              Project Overview
+              Overview
             </h2>
             <p className="mt-3 readable-text text-[17px] text-[var(--color-secondary)]">
               {project.overview}
@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           <div className="border-t border-[var(--color-border)] pt-8">
             <h2 className="font-editorial text-2xl text-[var(--color-primary)]">
-              Structure &amp; Highlights
+              Areas of Practice
             </h2>
             <ul className="mt-4 space-y-3 text-base leading-[1.75] text-[var(--color-primary)]/90">
               {project.keyElements.map((item) => (
