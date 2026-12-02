@@ -15,13 +15,13 @@ export const siteConfig = {
   tagline: "Public Health | Research | Ideas",
   introStatement:
     "Exploring public health, research, communities, technology, and ideas that matter.",
-  domain: "prakashsubediblog.com",
-  url: "https://prakashsubediblog.com",
+  domain: "prakash-subedi.com.np",
+  url: "https://prakash-subedi.com.np",
   /**
    * Update these contact & social placeholders with your actual details.
    */
-  email: "contact@prakashsubediblog.com",
-  linkedinUrl: "https://www.linkedin.com/in/prakash-subedi-placeholder",
+  email: "abhinashsubedi@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/prakash-subedi-323528302",
   twitterUrl: "",
   location: "Nepal",
   /**
