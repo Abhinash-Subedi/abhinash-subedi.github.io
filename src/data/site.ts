@@ -20,9 +20,9 @@ export const siteConfig = {
   name: "Prakash Subedi",
   tagline: "Public Health | Research | Ideas",
   introStatement:
-    "My journey from healthcare to public health.",
-  domain: new URL(siteUrl).host,
-  url: siteUrl,
+    "Exploring public health, research, communities, technology, and ideas that matter.",
+  domain: "prakash-subedi.com.np",
+  url: "https://prakash-subedi.com.np",
   /**
    * Update these contact & social placeholders with your actual details.
    */

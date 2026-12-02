@@ -34,7 +34,7 @@ jobs:
 
       - name: Build static site
         env:
-          NEXT_PUBLIC_SITE_URL: https://abhinash-subedi.github.io
+          NEXT_PUBLIC_SITE_URL: https://prakash-subedi.com.np
         run: npm run build
 
       - name: Upload Pages artifact
