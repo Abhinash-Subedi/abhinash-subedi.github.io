@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import {
+  DM_Serif_Display,
+  Inter,
+  Noto_Sans_Devanagari,
+  Noto_Serif_Devanagari,
+} from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
@@ -15,6 +20,20 @@ const dmSerif = DM_Serif_Display({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const devanagariSerif = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: "variable",
+  variable: "--font-devanagari-serif",
+  display: "swap",
+});
+
+const devanagariSans = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: "variable",
+  variable: "--font-devanagari-sans",
   display: "swap",
 });
 
@@ -60,7 +79,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSerif.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${dmSerif.variable} ${inter.variable} ${devanagariSerif.variable} ${devanagariSans.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-primary)] font-sans">
         <a
           href="#main-content"

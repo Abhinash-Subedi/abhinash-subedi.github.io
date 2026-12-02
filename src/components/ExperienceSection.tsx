@@ -1,7 +1,9 @@
-import { experienceHighlights } from "@/data/experience";
+import { getExperienceItems } from "@/data/experience-posts";
 import { Reveal } from "@/components/Reveal";
 
 export function ExperienceSection() {
+  const items = getExperienceItems();
+
   return (
     <section
       id="experience"
@@ -21,15 +23,13 @@ export function ExperienceSection() {
               Path &amp; Practice
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--color-secondary)]">
-              A concise timeline designed to be updated with roles, internships,
-              research engagements, and community initiatives. Entries below are
-              editable placeholders.
+              A timeline of my journey through healthcare practice, public health education and professional engagement.
             </p>
           </div>
 
           <div className="lg:col-span-8">
             <ol className="relative space-y-6 border-l-2 border-[var(--color-accent)]/35 pl-6 sm:pl-8">
-              {experienceHighlights.map((item) => (
+              {items.map((item) => (
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
@@ -54,11 +54,6 @@ export function ExperienceSection() {
                           <span aria-hidden="true">·</span>
                           <span>{item.location}</span>
                         </>
-                      )}
-                      {item.isPlaceholder && (
-                        <span className="rounded-sm bg-[var(--color-surface)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-accent)]">
-                          Placeholder
-                        </span>
                       )}
                     </div>
 

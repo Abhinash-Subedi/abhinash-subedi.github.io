@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
 import { siteConfig } from "@/data/site";
-import { blogPosts } from "@/data/blog";
-import { portfolioProjects } from "@/data/portfolio";
+import { getBlogPosts } from "@/data/blog";
+import { getPortfolioProjects } from "@/data/portfolio-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -18,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  const projectRoutes = portfolioProjects.map((project) => ({
+  const projectRoutes = getPortfolioProjects().map((project) => ({
     url: `${siteConfig.url}/portfolio/${project.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  const blogRoutes = blogPosts.map((post) => ({
+  const blogRoutes = getBlogPosts().map((post) => ({
     url: `${siteConfig.url}/blog/${post.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,

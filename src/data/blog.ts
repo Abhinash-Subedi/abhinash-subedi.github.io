@@ -1,7 +1,6 @@
-export interface BlogSection {
-  heading?: string;
-  paragraphs: string[];
-}
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 
 export interface BlogPost {
   slug: string;
@@ -9,115 +8,116 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   publishedAt: string;
+  date: string;
   readingTime: string;
   image: string;
   imageAlt: string;
-  isPlaceholder: boolean;
-  sections: BlogSection[];
+  socialImage: string;
+  language: string;
+  content: string;
 }
 
-/**
- * Personal Blog Articles.
- * Replace these clearly marked placeholder articles with your own original writings.
- */
-export const blogPosts: BlogPost[] = [
-  {
-    slug: "lessons-from-working-in-community-health",
-    title: "Lessons from Working in Community Health",
-    category: "Community Health",
-    excerpt:
-      "Placeholder essay exploring how listening, local trust, and context-sensitive communication shape meaningful community health initiatives.",
-    publishedAt: "Placeholder · Draft Template",
-    readingTime: "4 min read",
-    image: "/images/blog-community.svg",
-    imageAlt:
-      "Minimalist editorial placeholder image for Lessons from Working in Community Health",
-    isPlaceholder: true,
-    sections: [
-      {
-        paragraphs: [
-          "This is a sample placeholder article template designed to show how long-form essays will appear on prakashsubediblog.com. Replace this text with your own authentic experiences, observations, and reflections.",
-          "Community health begins long before a program or intervention is introduced. It starts with understanding everyday realities, respecting local knowledge, and building genuine trust with the people a health initiative aims to serve.",
-        ],
-      },
-      {
-        heading: "Listening Before Designing",
-        paragraphs: [
-          "Effective health promotion rarely relies on one-way messaging alone. When communities are invited to share their perspectives, barriers become clearer and solutions become far more practical and sustainable.",
-        ],
-      },
-      {
-        heading: "Small Steps, Lasting Trust",
-        paragraphs: [
-          "Use this section to share specific personal lessons, field reflections, or takeaways you want readers and colleagues to remember.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "why-digital-health-literacy-matters",
-    title: "Why Digital Health Literacy Matters",
-    category: "Digital Health",
-    excerpt:
-      "Placeholder article examining the intersection of technology, accessible health information, and equitable digital literacy for communities.",
-    publishedAt: "Placeholder · Draft Template",
-    readingTime: "5 min read",
-    image: "/images/blog-digital.svg",
-    imageAlt:
-      "Minimalist editorial placeholder image for Why Digital Health Literacy Matters",
-    isPlaceholder: true,
-    sections: [
-      {
-        paragraphs: [
-          "This is a sample placeholder article template. Replace it with your own writing on digital health, online health information, and technology in public health.",
-          "As health services, educational campaigns, and information ecosystems increasingly move online, access to technology alone is not enough. People also need the confidence and critical skills to navigate, evaluate, and use digital health information safely.",
-        ],
-      },
-      {
-        heading: "Bridging Access and Understanding",
-        paragraphs: [
-          "Digital tools hold real promise for reaching underserved populations, supporting youth health education, and strengthening health systems—provided they are designed with clarity, cultural relevance, and inclusion at the center.",
-        ],
-      },
-      {
-        heading: "Looking Ahead",
-        paragraphs: [
-          "Expand this section with your thoughts on practical digital literacy strategies, local language content, or ethical technology adoption in public health.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "reflections-on-my-public-health-journey",
-    title: "Reflections on My Public Health Journey",
-    category: "Reflections",
-    excerpt:
-      "Placeholder reflection on continuous learning, curiosity across disciplines, and why public health remains a deeply human endeavor.",
-    publishedAt: "Placeholder · Draft Template",
-    readingTime: "4 min read",
-    image: "/images/blog-journey.svg",
-    imageAlt:
-      "Minimalist editorial placeholder image for Reflections on My Public Health Journey",
-    isPlaceholder: true,
-    sections: [
-      {
-        paragraphs: [
-          "This is a sample placeholder article template. Replace this content with your personal reflections, milestones, and evolving perspective on public health.",
-          "Working and learning in public health invites constant curiosity. It connects population-level data with individual dignity, policy decisions with lived experiences, and scientific evidence with community action.",
-        ],
-      },
-      {
-        heading: "Staying a Lifelong Learner",
-        paragraphs: [
-          "Every conversation, research paper, and community interaction adds nuance to how we understand health systems, equity, and prevention.",
-        ],
-      },
-      {
-        heading: "Why Write Openly",
-        paragraphs: [
-          "Use this space to reflect on why you created this website and what kinds of questions and ideas you hope to explore with readers over time.",
-        ],
-      },
-    ],
-  },
-];
+interface BlogFrontmatter {
+  title?: string;
+  date?: string | Date;
+  category?: string;
+  excerpt?: string;
+  readingTime?: string;
+  image?: string;
+  imageAlt?: string;
+  socialImage?: string;
+  language?: string;
+  draft?: boolean;
+}
+
+const blogDirectory = path.join(process.cwd(), "content", "blog");
+const wordsPerMinute = 200;
+
+function asString(value: unknown, fallback = "") {
+  if (typeof value === "string") return value;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  return fallback;
+}
+
+function formatDate(value: string) {
+  if (!value) return "";
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function plainText(markdown: string) {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/[>*_~#]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function excerptFrom(content: string, max = 180) {
+  const text = plainText(content);
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}
+
+function readingTimeFrom(content: string) {
+  const count = plainText(content).split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(count / wordsPerMinute))} min read`;
+}
+
+function readPost(fileName: string): { post: BlogPost; draft: boolean } {
+  const slug = fileName.replace(/\.md$/, "");
+  const raw = fs.readFileSync(path.join(blogDirectory, fileName), "utf8");
+  const { data, content } = matter(raw);
+  const frontmatter = data as BlogFrontmatter;
+  const body = content.trim();
+  const date = asString(frontmatter.date);
+  const title = asString(frontmatter.title, slug.replace(/-/g, " "));
+
+  return {
+    draft: frontmatter.draft === true,
+    post: {
+      slug,
+      title,
+      category: asString(frontmatter.category, "Daily Learning"),
+      excerpt: asString(frontmatter.excerpt, excerptFrom(body)),
+      publishedAt: formatDate(date),
+      date,
+      readingTime: asString(frontmatter.readingTime, readingTimeFrom(body)),
+      image: asString(frontmatter.image, "/images/blog-journey.svg"),
+      imageAlt: asString(frontmatter.imageAlt, `Cover image for ${title}`),
+      socialImage: asString(
+        frontmatter.socialImage,
+        asString(frontmatter.image, "/images/blog-journey.svg"),
+      ),
+      language: asString(frontmatter.language, "ne"),
+      content: body,
+    },
+  };
+}
+
+export function getBlogPosts(): BlogPost[] {
+  if (!fs.existsSync(blogDirectory)) return [];
+
+  return fs
+    .readdirSync(blogDirectory)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+    .map(readPost)
+    .filter((entry) => !entry.draft)
+    .map((entry) => entry.post)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getBlogPost(slug: string): BlogPost | undefined {
+  return getBlogPosts().find((post) => post.slug === slug);
+}

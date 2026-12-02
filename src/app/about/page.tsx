@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { siteConfig, sitePath } from "@/data/site";
 import { InterestsSection } from "@/components/InterestsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 
@@ -25,29 +25,21 @@ export default function AboutPage() {
                 A little about me.
               </h1>
 
-              <div className="mt-8 space-y-6 text-[17px] leading-[1.78] text-[var(--color-primary)]/90">
+              <div className="mt-8 space-y-6 readable-text text-[17px] text-[var(--color-primary)]/90">
                 <p>
-                  I am Prakash Subedi, from Nepal, with a background in health
-                  and public health. I created{" "}
-                  <span className="font-medium text-[var(--color-primary)]">
-                    {siteConfig.domain}
-                  </span>{" "}
-                  as a personal space to document my learning, share reflections,
-                  showcase projects, and follow meaningful developments in
-                  public health.
-                </p>
-                <p className="text-[var(--color-secondary)]">
-                  My core interests span public health practice, research,
-                  health systems, health promotion, digital health, sexual and
-                  reproductive health and rights (SRHR), and community
-                  engagement. I care deeply about approaches that connect
-                  rigorous evidence with everyday community realities.
-                </p>
-                <p className="text-[var(--color-secondary)]">
-                  As a lifelong learner, I value collaboration across
-                  disciplines—bringing together epidemiology, health education,
-                  communication, and technology to support equitable and
-                  people-centered health initiatives.
+                  I am from Nepal, with a background in healthcare and an interest in understanding health
+                  beyond the clinical setting. i began my professional journey as a Health Assistant, working 
+                  in a community-level health services, where i gained experience in healthcare delivery, 
+                  health education and working communities.
+                  Over time, my interest expanded towards public health, particularly health research, health systems,
+                  health promotion and the use of technology in healthcare. I am especially interested in digital health 
+                  and how digital tools, information and innovation can contribute to more accessible, informed and 
+                  effective health services.
+                  I am currently pursuing my Bachelor's degree in Public health at the Institute of Medicine, Tribhuvan 
+                  University. Alongside my studies, I continue to explore interests through research, professional 
+                  experiences and learning.
+                  Outside my formal studies and work, i enjoy exploring new ideas, writing and documenting experiences that
+                  shape my perspective.
                 </p>
               </div>
 
@@ -80,7 +72,7 @@ export default function AboutPage() {
                 <div className="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
                   <div className="aspect-[4/5] w-full">
                     <img
-                      src={siteConfig.portraitPath}
+                      src={sitePath(siteConfig.portraitPath)}
                       alt={siteConfig.portraitAlt}
                       className="h-full w-full object-cover"
                     />

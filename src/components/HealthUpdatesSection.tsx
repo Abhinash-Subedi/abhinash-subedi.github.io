@@ -5,17 +5,19 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, Newspaper } from "lucide-react";
 import {
   healthUpdateCategories,
-  healthUpdates,
+  type HealthUpdate,
   type HealthUpdateCategory,
 } from "@/data/health-updates";
 import { Reveal } from "@/components/Reveal";
 
 interface HealthUpdatesSectionProps {
+  updates: HealthUpdate[];
   showViewAll?: boolean;
   maxItems?: number;
 }
 
 export function HealthUpdatesSection({
+  updates,
   showViewAll = true,
   maxItems,
 }: HealthUpdatesSectionProps) {
@@ -25,8 +27,8 @@ export function HealthUpdatesSection({
 
   const filteredUpdates =
     selectedCategory === "All"
-      ? healthUpdates
-      : healthUpdates.filter((item) => item.category === selectedCategory);
+      ? updates
+      : updates.filter((item) => item.category === selectedCategory);
 
   const displayedUpdates =
     typeof maxItems === "number"
@@ -76,9 +78,7 @@ export function HealthUpdatesSection({
         {/* Attribution & filter bar */}
         <div className="mt-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <p className="max-w-xl text-xs leading-relaxed text-[var(--color-secondary)]">
-            Curated summaries link directly to original publishers and remain
-            separate from personal essays. Entries below are sample
-            placeholders.
+            
           </p>
 
           <div
@@ -141,7 +141,6 @@ export function HealthUpdatesSection({
 
                 <p className="mt-2 text-xs font-medium text-[var(--color-secondary)]">
                   {item.sourceName}
-                  {item.isPlaceholder ? " · Sample Placeholder" : ""}
                 </p>
 
                 <p className="mt-3 text-sm leading-[1.7] text-[var(--color-secondary)]">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Download, FileText } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { siteConfig, sitePath } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 
 export function CvSection() {
@@ -26,13 +26,6 @@ export function CvSection() {
               Explore my education, professional experience, skills, training,
               and achievements.
             </p>
-            <p className="mt-3 text-xs text-[var(--color-surface)]/75">
-              Replace{" "}
-              <code className="rounded-sm bg-[#E7E9F0]/15 px-1.5 py-0.5 text-[var(--color-background)]">
-                public{siteConfig.cvPdfPath}
-              </code>{" "}
-              with your final CV PDF file.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 lg:shrink-0">
@@ -49,7 +42,7 @@ export function CvSection() {
             </Link>
 
             <a
-              href={siteConfig.cvPdfPath}
+              href={sitePath(siteConfig.cvPdfPath)}
               download
               className="inline-flex items-center gap-2 rounded-sm bg-[var(--color-background)] px-5 py-3 text-sm font-medium text-[var(--color-primary)] transition-colors duration-250 hover:bg-[var(--color-surface)]"
             >

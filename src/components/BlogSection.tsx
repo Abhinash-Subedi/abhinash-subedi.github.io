@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { blogPosts } from "@/data/blog";
+import { getBlogPosts } from "@/data/blog";
+import { sitePath } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 
 interface BlogSectionProps {
@@ -8,8 +9,9 @@ interface BlogSectionProps {
 }
 
 export function BlogSection({ showViewAll = true }: BlogSectionProps) {
-  const featured = blogPosts[0];
-  const supporting = blogPosts.slice(1, 3);
+  const posts = getBlogPosts();
+  const featured = posts[0];
+  const supporting = posts.slice(1, 3);
 
   return (
     <section
@@ -29,7 +31,7 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
             >
               Latest Writings
             </h2>
-            <p className="mt-3 text-base text-[var(--color-secondary)]">
+            <p className="mt-3 readable-text text-base text-[var(--color-secondary)]">
               Thoughts, experiences, lessons, and ideas from my journey.
             </p>
           </div>
@@ -57,7 +59,7 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                 className="block aspect-[16/10] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary)]/5"
               >
                 <img
-                  src={featured.image}
+                  src={sitePath(featured.image)}
                   alt={featured.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                 />
@@ -69,11 +71,9 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                     <span className="inline-block rounded-sm bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.15em] text-[var(--color-accent)]">
                       {featured.category}
                     </span>
-                    {featured.isPlaceholder && (
-                      <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-secondary)]">
-                        Placeholder Template
-                      </span>
-                    )}
+                    <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-secondary)]">
+                      {featured.language === "ne" ? "नेपाली" : "English"}
+                    </span>
                   </div>
 
                   <h3 className="mt-4 font-editorial text-2xl leading-[1.22] text-[var(--color-primary)] sm:text-[1.875rem]">
@@ -85,7 +85,7 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                     </Link>
                   </h3>
 
-                  <p className="mt-4 text-base leading-[1.75] text-[var(--color-secondary)]">
+                  <p className="mt-4 text-left text-base leading-[1.75] text-[var(--color-secondary)]">
                     {featured.excerpt}
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                   className="block aspect-[16/9] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-primary)]/5"
                 >
                   <img
-                    src={post.image}
+                    src={sitePath(post.image)}
                     alt={post.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                   />
@@ -143,11 +143,9 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                       <span className="inline-block rounded-sm bg-[var(--color-surface)] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-accent)]">
                         {post.category}
                       </span>
-                      {post.isPlaceholder && (
-                        <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
-                          Placeholder
-                        </span>
-                      )}
+                      <span className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
+                        {post.language === "ne" ? "नेपाली" : "English"}
+                      </span>
                     </div>
 
                     <h3 className="mt-3 font-editorial text-[1.375rem] leading-[1.28] text-[var(--color-primary)]">
@@ -159,7 +157,7 @@ export function BlogSection({ showViewAll = true }: BlogSectionProps) {
                       </Link>
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-secondary)]">
+                    <p className="mt-2.5 text-left text-sm leading-relaxed text-[var(--color-secondary)]">
                       {post.excerpt}
                     </p>
                   </div>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { portfolioProjects } from "@/data/portfolio";
+import { getPortfolioProjects } from "@/data/portfolio-posts";
+import { getHomePortfolio } from "@/data/home-posts";
+import { sitePath } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -10,6 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
+  const projects = getPortfolioProjects();
+  const section = getHomePortfolio();
+
   return (
     <section className="bg-[var(--color-background)]">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
@@ -18,20 +23,15 @@ export default function PortfolioPage() {
             Portfolio Archive
           </p>
           <h1 className="mt-3 font-editorial text-4xl text-[var(--color-primary)] sm:text-5xl">
-            Selected Work
+            {section.heading}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary)] sm:text-lg">
-            Projects, experiences, and work that reflect my learning and
-            professional journey. Edit{" "}
-            <code className="rounded-sm bg-[var(--color-surface)] px-1.5 py-0.5 text-sm text-[var(--color-primary)]">
-              src/data/portfolio.ts
-            </code>{" "}
-            to add or update entries.
+            {section.intro}
           </p>
         </div>
 
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {portfolioProjects.map((project, idx) => (
+          {projects.map((project, idx) => (
             <article
               key={project.slug}
               className={`group flex flex-col overflow-hidden border border-[var(--color-border)] transition-colors duration-300 hover:border-[var(--color-accent)]/50 ${
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
               >
                 <div className="h-full w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-background)]">
                   <img
-                    src={project.image}
+                    src={sitePath(project.image)}
                     alt={project.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
                   />
@@ -80,7 +80,7 @@ export default function PortfolioPage() {
                     href={`/portfolio/${project.slug}`}
                     className="editorial-link group/link text-sm font-medium"
                   >
-                    <span>View Project</span>
+                    <span>View</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-250 group-hover/link:translate-x-1"
                       aria-hidden="true"
