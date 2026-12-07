@@ -5,7 +5,7 @@ export interface NavItem {
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://abhinash-subedi.github.io";
+  "https://www.prakash-subedi.com.np/";
 
 export const basePath =
   process.env.NODE_ENV === "production"
