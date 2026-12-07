@@ -54,14 +54,3 @@ socialImage: ""
 
 Resources: Economist Intelligence Unit (2021); Plan International, Free to Be Online? (2020); UNESCO/ICFJ, The Chilling; नेपाल प्रहरी, आ.व. २०८२/८३ (technologykhabar.com, २९ श्रावण २०८३); Khadka S et al., BMJ Open 2024;14(10):e081797; ChildSafeNet (2023); DanChurchAid Nepal (2026); राष्ट्रिय सभा सङ्कल्प प्रस्ताव (onlinekhabar.com, १७ असार २०८३); UN Convention against Cybercrime; WHO Nepal (OCMC).
 
-
-## उपशीर्षक
-
-यसरी उपशीर्षक थप्न सक्नुहुन्छ।
-
-- सूचीको कुरा एक
-- सूचीको कुरा दुई
-
-**बोल्ड**, *इटालिक*, र [लिङ्क](https://example.com) पनि काम गर्छन्।
-
-`socialImage` is optional. For Facebook and LinkedIn, use a JPG or PNG image at 1200 × 630 px. If it is empty, the normal `image` is used.
