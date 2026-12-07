@@ -4,7 +4,7 @@ date: "2026-12-07"
 category: "Daily Learning"
 language: "ne"
 draft: false
-image: "/images/blog-journey.svg"
+image: "/images/tbgbv.png"
 imageAlt: "Short description of the cover image"
 socialImage: ""
 ---
