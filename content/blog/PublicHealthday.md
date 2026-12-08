@@ -1,6 +1,6 @@
 ---
 title: "उत्पादन नेपालमा, पसिना विदेशमा : जनस्वास्थ्य जनशक्ति पलायन र अवसरको संकट"
-date: "2026-11-30"
+date: "2026-12-08"
 category: "Contemporary"
 language: "ne"
 image: "/images/phday.jpeg"
