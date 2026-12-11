@@ -3,7 +3,7 @@ title: "म टमाटर हुँ रे, मलाई खाऊ’देख
 date: "2026-12-11"
 category: "Contemporary"
 language: "ne"
-image: "/images/aiblog.png"
+image: "/images/aiblog.jpeg"
 ---
 
 ## **‘म टमाटर हुँ, मलाई खाऊ’देखि एआई भिडियोसम्म: हामी केमा विश्वास गर्दैछौँ?**
