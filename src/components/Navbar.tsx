@@ -21,10 +21,15 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-8">
         <Link
           href="/"
-          className="font-editorial text-xl font-bold tracking-tight text-[var(--color-background)] transition-opacity duration-200 hover:opacity-85 sm:text-[1.375rem]"
+          className="inline-flex items-center gap-2.5 font-editorial text-xl font-bold tracking-tight text-[var(--color-background)] transition-opacity duration-200 hover:opacity-85 sm:text-[1.375rem]"
           onClick={() => setMobileOpen(false)}
         >
-          Prakash Subedi&apos;s Blog
+          <img
+            src="/icon.svg"
+            alt="Prakash Subedi logo"
+            className="h-8 w-8 shrink-0 rounded-sm border border-[#E7E9F0]/25"
+          />
+          <span>Prakash Subedi&apos;s Blog</span>
         </Link>
 
         {/* Desktop navigation */}
