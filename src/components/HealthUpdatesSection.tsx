@@ -8,6 +8,7 @@ import {
   type HealthUpdate,
   type HealthUpdateCategory,
 } from "@/data/health-updates";
+import { sitePath } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 
 interface HealthUpdatesSectionProps {
@@ -64,7 +65,7 @@ export function HealthUpdatesSection({
           {showViewAll && (
             <Link
               href="/health-updates"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-sm border border-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-250 hover:bg-[var(--color-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-background)]"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-sm border border-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-[var(--color-accent)] transition-colors duration-250 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-background)]"
             >
               <span>View All Health Updates</span>
               <ArrowRight
@@ -77,9 +78,7 @@ export function HealthUpdatesSection({
 
         {/* Attribution & filter bar */}
         <div className="mt-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <p className="max-w-xl text-xs leading-relaxed text-[var(--color-secondary)]">
-            
-          </p>
+          <p className="max-w-xl text-xs leading-relaxed text-[var(--color-secondary)]" />
 
           <div
             role="tablist"
@@ -118,12 +117,12 @@ export function HealthUpdatesSection({
           </div>
         </div>
 
-        {/* Editorial News Briefing Grid (max 4 items on homepage) */}
+        {/* Editorial News Briefing Grid */}
         <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2">
           {displayedUpdates.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between border-t border-[var(--color-border-strong)] pt-6 transition-colors duration-250"
+              className="group flex flex-col justify-between border-t border-[var(--color-border-strong)] pt-6 transition-colors duration-250"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -135,8 +134,42 @@ export function HealthUpdatesSection({
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-editorial text-[1.375rem] leading-[1.3] text-[var(--color-primary)]">
-                  {item.headline}
+                {item.image && (
+                  <div className="mt-4 overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
+                    {item.hasFullBrief ? (
+                      <Link
+                        href={`/health-updates/${item.id}`}
+                        className="block aspect-[16/10] w-full overflow-hidden"
+                      >
+                        <img
+                          src={sitePath(item.image)}
+                          alt={item.imageAlt ?? item.headline}
+                          className="h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
+                        />
+                      </Link>
+                    ) : (
+                      <div className="aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={sitePath(item.image)}
+                          alt={item.imageAlt ?? item.headline}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <h3 className="mt-4 font-editorial text-[1.375rem] leading-[1.3] text-[var(--color-primary)]">
+                  {item.hasFullBrief ? (
+                    <Link
+                      href={`/health-updates/${item.id}`}
+                      className="transition-colors duration-200 hover:text-[var(--color-accent)]"
+                    >
+                      {item.headline}
+                    </Link>
+                  ) : (
+                    item.headline
+                  )}
                 </h3>
 
                 <p className="mt-2 text-xs font-medium text-[var(--color-secondary)]">
@@ -148,7 +181,17 @@ export function HealthUpdatesSection({
                 </p>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {item.hasFullBrief && (
+                  <Link
+                    href={`/health-updates/${item.id}`}
+                    className="editorial-link text-xs font-medium uppercase tracking-[0.12em]"
+                  >
+                    <span>Read Full Brief</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                )}
+
                 <a
                   href={item.sourceUrl}
                   target="_blank"
