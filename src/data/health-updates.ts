@@ -16,6 +16,10 @@ export interface HealthUpdate {
   summary: string;
   sourceUrl: string;
   isPlaceholder: boolean;
+  image?: string;
+  imageAlt?: string;
+  content: string;
+  hasFullBrief: boolean;
 }
 
 export const healthUpdateCategories: HealthUpdateCategory[] = [
