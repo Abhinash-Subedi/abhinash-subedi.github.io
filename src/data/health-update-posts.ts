@@ -14,6 +14,8 @@ interface HealthUpdateFrontmatter {
   source?: string;
   url?: string;
   summary?: string;
+  image?: string;
+  imageAlt?: string;
   sample?: boolean;
   draft?: boolean;
 }
@@ -59,15 +61,18 @@ function readUpdate(fileName: string): { update: HealthUpdate; draft: boolean } 
     path.join(healthUpdatesDirectory, fileName),
     "utf8",
   );
-  const { data } = matter(raw);
+  const { data, content } = matter(raw);
   const frontmatter = data as HealthUpdateFrontmatter;
   const date = asString(frontmatter.date);
+  const headline = asString(frontmatter.title, id.replace(/-/g, " "));
+  const image = asString(frontmatter.image).trim();
+  const trimmedContent = content.trim();
 
   return {
     draft: frontmatter.draft === true,
     update: {
       id,
-      headline: asString(frontmatter.title, id.replace(/-/g, " ")),
+      headline,
       sourceName: asString(frontmatter.source, "Source"),
       publishedDate: formatDate(date),
       date,
@@ -75,6 +80,10 @@ function readUpdate(fileName: string): { update: HealthUpdate; draft: boolean } 
       summary: asString(frontmatter.summary, "No summary provided yet."),
       sourceUrl: asString(frontmatter.url, "https://example.com"),
       isPlaceholder: frontmatter.sample === true,
+      image: image || undefined,
+      imageAlt: asString(frontmatter.imageAlt, headline),
+      content: trimmedContent,
+      hasFullBrief: trimmedContent.length > 0,
     },
   };
 }
@@ -89,4 +98,8 @@ export function getHealthUpdates(): HealthUpdate[] {
     .filter((entry) => !entry.draft)
     .map((entry) => entry.update)
     .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getHealthUpdate(id: string): HealthUpdate | undefined {
+  return getHealthUpdates().find((item) => item.id === id);
 }
