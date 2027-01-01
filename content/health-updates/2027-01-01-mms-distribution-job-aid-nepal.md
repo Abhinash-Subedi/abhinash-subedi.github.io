@@ -27,8 +27,6 @@ Unlike standard Iron and Folic Acid (IFA) tablets, each MMS tablet follows the *
 | **HMIS 3.5 & 3.6 Recording** | Standard entry (no sticker) | Mandatory **'MMS' sticker** on Maternal Card (HMIS 3.5) and Register (HMIS 3.6) |
 | **Safety Rule** | Do not co-administer with MMS | Do not mix with IFA; do not switch mid-way if already taking IFA |
 
-<!-- Optional: Add an inline image below if you want to show the job aid chart or blister pack -->
-<!-- ![MMS Tablet Distribution Schedule for ANC and PNC](/images/mms-schedule.jpg) -->
 
 ## Why 30 mg of Iron Instead of 60 mg?
 A common clinical question is whether the lower iron dose in MMS (30 mg) is less effective than standard IFA (60 mg). WHO recommends 30–60 mg of daily elemental iron during pregnancy. In MMS, the presence of Vitamin C and complementary micronutrients enhances iron absorption while addressing multiple maternal micronutrient deficiencies at the same time.
