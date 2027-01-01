@@ -5,8 +5,8 @@ category: "Nepal Health"
 source: "NHEICC, Ministry of Health and Population (MoHP), Nepal"
 url: "https://shisiradhikari.com/library/807/2573"
 summary: "NHEICC has released an 8-page guiding material (2083) for health workers on distributing Multiple Micronutrient Supplementation (MMS) tablets during pregnancy—covering the 15-micronutrient UNIMMAP formula, strict non-mixing rules with IFA, and mandatory 'MMS' stickers on HMIS 3.5 and 3.6."
-image: "/images/mms-job-aid.jpg"
-imageAlt: ""
+image: "/images/mms-job-aid.jpeg"
+imageAlt: "NHEICC MMS Tablet Distribution Job Aid 2083"
 sample: false
 draft: false
 ---
